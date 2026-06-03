@@ -1,0 +1,14 @@
+data_dir: ../mycode/4.1
+image_size: 224
+batch_size: 32
+epochs: 10
+valid_size: 0.1
+learning_rate: 0.001
+weight_decay: 0.0
+seed: 42
+num_workers: 2
+model:
+  name: resnet50
+  pretrained: true
+  freeze_backbone: true
+  unfreeze_layer4: false

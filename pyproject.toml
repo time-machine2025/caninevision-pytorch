@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caninevision-pytorch"
+version = "0.1.0"
+description = "PyTorch transfer learning pipeline for Kaggle Dog Breed Identification."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "torchvision",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "pillow",
+    "tensorboard",
+    "pytest",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+dogbreed-train = "dogbreed.train:main"
+dogbreed-predict = "dogbreed.predict:main"
+dogbreed-submit = "dogbreed.make_submission:main"
+dogbreed-features = "dogbreed.extract_features:main"
+dogbreed-inspect-data = "dogbreed.inspect_data:main"
+dogbreed-explain = "dogbreed.explain:main"
+dogbreed-plot-metrics = "dogbreed.plot_metrics:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
